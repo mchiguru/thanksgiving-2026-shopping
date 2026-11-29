@@ -1,0 +1,736 @@
+<!-- Copyright (c) 2026 AMS CONSULTING SERVICES LLC, WA. All rights reserved. MomentumPlus is a proprietary trading platform and intellectual property of AMS CONSULTING SERVICES LLC, WA. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanksgiving &amp; Black Friday 2026 — Master Shopping List</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1a1f2c;
+      --muted: #5a6478;
+      --border: #e4e7ef;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 0.4rem; font-size: 2rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 1rem; }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-value { font-size: 1.55rem; font-weight: 700; margin-top: 0.25rem; }
+    .stat-value.savings { color: var(--green); }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 2rem;
+    }
+    th, td {
+      padding: 0.85rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #334155;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.total-row td {
+      background: #eff6ff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    tr.checked { opacity: 0.55; text-decoration: line-through; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .card-header {
+      padding: 0.9rem 1.1rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card-num {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+
+    .img-strip {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem 0;
+      overflow-x: auto;
+      background: #fff;
+    }
+    .img-box {
+      flex: 1 0 140px;
+      text-align: center;
+    }
+    .img-box img {
+      width: 100%;
+      height: 165px;
+      object-fit: contain;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 4px;
+    }
+    .img-caption {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+    .card-body {
+      padding: 1rem 1.1rem 1.2rem;
+      flex: 1;
+    }
+    .card-body h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.08rem;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .bf-price { font-size: 1.25rem; font-weight: 700; color: var(--green); }
+    .msrp { font-size: 0.88rem; color: var(--muted); text-decoration: line-through; }
+    .card-body ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .card-body li { margin-bottom: 0.3rem; }
+    .note-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      font-size: 0.84rem;
+      color: #334155;
+    }
+    .note-box.warn {
+      background: #fffbeb;
+      border-left-color: var(--amber);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 720px) {
+      header { padding: 1.5rem 1rem; }
+      header h1 { font-size: 1.45rem; }
+      .container { padding: 1rem; }
+      .summary-bar { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+      .stat-value { font-size: 1.25rem; }
+      table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th, td { padding: 0.65rem 0.7rem; font-size: 0.85rem; }
+      .grid { grid-template-columns: 1fr; }
+      input[type="checkbox"] { width: 22px; height: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Thanksgiving &amp; Black Friday 2026 — Master Shopping List</h1>
+    <p>Reliability-Audited, Low-Maintenance Picks Across All 11 Home &amp; Tech Categories</p>
+  </header>
+
+  <div class="container">
+    <div class="summary-bar">
+      <div class="stat-card">
+        <div class="stat-label">Total Categories</div>
+        <div class="stat-value">11 Items</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Est. Regular MSRP</div>
+        <div class="stat-value">$10,240</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Est. Black Friday Total</div>
+        <div class="stat-value">$6,558</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Estimated Savings</div>
+        <div class="stat-value savings">$3,682 (~36% off)</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Master Checklist &amp; Budget Summary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Done</th>
+          <th>#</th>
+          <th>Category</th>
+          <th>Recommended Pick (Reliability &amp; Value)</th>
+          <th>Where to Buy</th>
+          <th>MSRP</th>
+          <th>Black Friday</th>
+          <th>Savings</th>
+        </tr>
+      </thead>
+      <tbody id="checklist-body">
+        <tr data-id="item-1">
+          <td><input type="checkbox" /></td>
+          <td>1</td>
+          <td><strong>5-Burner Gas Cooktop (30")</strong></td>
+          <td>GE <code>JGP5030SLSS</code> (or Whirlpool <code>WCGK5030PS</code> $578 for hinged easy-clean grates)</td>
+          <td>Home Depot / Lowe's / Costco / Abt</td>
+          <td>$1,499</td>
+          <td><strong>$749</strong></td>
+          <td>$750</td>
+        </tr>
+        <tr data-id="item-2">
+          <td><input type="checkbox" /></td>
+          <td>2</td>
+          <td><strong>Washer &amp; Dryer Pair (Electric)</strong></td>
+          <td>LG <code>WM4000</code> + <code>DLEX4000</code> Electric Pair (order online at Costco.com by Dec 2 for $700 bundle off + free delivery, hookup &amp; haul-away)</td>
+          <td><strong>Costco.com (Online)</strong></td>
+          <td>$2,298</td>
+          <td><strong>$1,698</strong></td>
+          <td>$600</td>
+        </tr>
+        <tr data-id="item-3">
+          <td><input type="checkbox" /></td>
+          <td>3</td>
+          <td><strong>Dry Vacuum Cleaner</strong></td>
+          <td>Shark PowerDetect Clean &amp; Empty (or Miele Complete C3 ~$700 for 15-yr bagged)</td>
+          <td>Best Buy / Amazon</td>
+          <td>$499</td>
+          <td><strong>$200</strong></td>
+          <td>$299</td>
+        </tr>
+        <tr data-id="item-4">
+          <td><input type="checkbox" /></td>
+          <td>4</td>
+          <td><strong>Wet/Dry Mop-Vac</strong></td>
+          <td>Skip Tineco &rarr; Bona / O-Cedar Mop (or Roborock F25 ~$399 / Dyson WashG1 ~$499)</td>
+          <td>Amazon / Target / Best Buy</td>
+          <td>$379</td>
+          <td><strong>$30</strong></td>
+          <td>$349</td>
+        </tr>
+        <tr data-id="item-5">
+          <td><input type="checkbox" /></td>
+          <td>5</td>
+          <td><strong>Cleaning Robot</strong></td>
+          <td>Roborock Saros 10R (more reliable than 1st-gen arm Saros Z70)</td>
+          <td>Amazon / Roborock.com</td>
+          <td>$1,599</td>
+          <td><strong>$1,020</strong></td>
+          <td>$579</td>
+        </tr>
+        <tr data-id="item-6">
+          <td><input type="checkbox" /></td>
+          <td>6</td>
+          <td><strong>Multi-PC Keyboard &amp; Mouse</strong></td>
+          <td>Logitech MX Keys S + MX Master 3S (Easy-Switch 3 devices)</td>
+          <td>Amazon / Best Buy Pickup / Costco</td>
+          <td>$210</td>
+          <td><strong>$165</strong></td>
+          <td>$45</td>
+        </tr>
+        <tr data-id="item-7">
+          <td><input type="checkbox" /></td>
+          <td>7</td>
+          <td><strong>Kitchen Organizers</strong></td>
+          <td>Screw-in pull-out cabinet drawers + Under-sink 2-tier L-rack + Pantry &amp; Lid kit</td>
+          <td>Amazon / Home Depot / Costco</td>
+          <td>$220</td>
+          <td><strong>$150</strong></td>
+          <td>$70</td>
+        </tr>
+        <tr data-id="item-8">
+          <td><input type="checkbox" /></td>
+          <td>8</td>
+          <td><strong>Samsung TV Streaming</strong></td>
+          <td>Roku Ultra 4K ($90) or 3rd-Gen Apple TV 4K (~$129) — <em>Beelink Mini S12 Pro ~$329 if PC needed</em></td>
+          <td>Costco / Best Buy Pickup / Amazon</td>
+          <td>$150</td>
+          <td><strong>$90</strong></td>
+          <td>$60</td>
+        </tr>
+        <tr data-id="item-9">
+          <td><input type="checkbox" /></td>
+          <td>9</td>
+          <td><strong>Dishwasher (Food Crusher)</strong></td>
+          <td>Maytag <code>MDB4949SKZ</code> (4-blade chopper) or GE Profile <code>PDT715SYNFS</code> (~$799 Piranha)</td>
+          <td>Costco / Home Depot / Lowe's / Abt</td>
+          <td>$888</td>
+          <td><strong>$598</strong></td>
+          <td>$290</td>
+        </tr>
+        <tr data-id="item-10">
+          <td><input type="checkbox" /></td>
+          <td>10</td>
+          <td><strong>Living Room Sofa</strong></td>
+          <td>Costco Thomasville Tisdale (or Lovesac Sactional ~$2,500 / IKEA KIVIK ~$850)</td>
+          <td>Costco / Lovesac / IKEA</td>
+          <td>$1,999</td>
+          <td><strong>$1,499</strong></td>
+          <td>$500</td>
+        </tr>
+        <tr data-id="item-11">
+          <td><input type="checkbox" /></td>
+          <td>11</td>
+          <td><strong>Bedroom Ceiling Projector</strong></td>
+          <td>XGIMI MoGo 4 ($359) / MoGo 4 Laser ($499) — or BenQ GV50 (~$599)</td>
+          <td>Amazon / Best Buy / XGIMI</td>
+          <td>$499</td>
+          <td><strong>$359</strong></td>
+          <td>$140</td>
+        </tr>
+        <tr class="total-row">
+          <td></td>
+          <td></td>
+          <td colspan="3">GRAND TOTAL (All 11 Categories — Reliability-Audited Best Value)</td>
+          <td>$10,240</td>
+          <td>$6,558</td>
+          <td>$3,682</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">Detailed Product Breakdown &amp; Photos</h2>
+    <div class="grid">
+
+      <!-- 1. Gas Cooktop -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">#1 &bull; 5-Burner Gas Cooktop (30")</span>
+          <span class="badge badge-green">50% Off BF</span>
+        </div>
+        <div class="img-strip">
+          <div class="img-box">
+            <img src="./images/1a_ge_jgp5030_cooktop.jpg" alt="GE JGP5030SLSS Gas Cooktop" />
+            <div class="img-caption">GE JGP5030SLSS ($749)</div>
+          </div>
+          <div class="img-box">
+            <img src="./images/1b_whirlpool_wcgk5030_cooktop.jpg" alt="Whirlpool WCGK5030PS Gas Cooktop" />
+            <div class="img-caption">Whirlpool WCGK5030PS ($578)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>GE JGP5030SLSS / Whirlpool WCGK5030PS</h3>
+          <div class="price-row">
+            <span class="bf-price">$578 – $749</span>
+            <span class="msrp">$1,166 – $1,499</span>
+          </div>
+          <ul>
+            <li><strong>Easiest Daily Cleaning:</strong> Whirlpool <code>WCGK5030PS</code> ($578) has <strong>EZ-2-Lift hinged grates</strong> that flip up so you can wipe spills in 10 seconds.</li>
+            <li><strong>Best Reliability &amp; Deep Clean:</strong> GE <code>JGP5030SLSS</code> ($749) has zero hinge crevices, dishwasher-safe grates &amp; knobs, 15,000 BTU Power Boil, and <strong>GE Fit Guarantee</strong> ($100 cutout reimbursement).</li>
+            <li><strong>Premium Upgrades:</strong> GE Profile <code>PGP7030SLSS</code> ($1,299, 18k BTU + LED knobs) or Bosch 800 <code>NGM8058UC</code> (~$1,299, FlameSelect).</li>
+          </ul>
+          <div class="note-box">Tip: Measure your 20-year-old cutout width &amp; depth first (most are 30", ~28.5" W &times; 19.5" D).</div>
+        </div>
+      </div>
+
+      <!-- 2. Washer & Dryer Pair (Electric) -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">#2 &bull; Washer &amp; Dryer Pair (Electric)</span>
+          <span class="badge badge-green">#1 Reliability (2.7%)</span>
+        </div>
+        <div class="img-strip">
+          <div class="img-box">
+            <img src="./images/2_lg_washer_dryer.jpg" alt="LG WM4000 Washer and DLEX4000 Electric Dryer" />
+            <div class="img-caption">LG WM4000 + DLEX4000 (Electric)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>LG WM4000 + DLEX4000 Front-Load Pair (Electric)</h3>
+          <div class="price-row">
+            <span class="bf-price">$1,598 – $1,698 / pair</span>
+            <span class="msrp">$2,298</span>
+          </div>
+          <ul>
+            <li><strong>Yale Appliance #1:</strong> Lowest front-load 1st-yr service rate (~2.7%), TurboWash 360&deg;, 10–14 yr expected lifespan, Direct Drive motor (10-yr motor warranty).</li>
+            <li><strong>Order Online at Costco.com (by Dec 2):</strong> $700 BF bundle savings + free delivery, basic hookup parts, haul-away of your old Whirlpool pair, 2-yr warranty, 90-day returns &amp; 2% Executive Reward.</li>
+            <li><strong>Made-in-USA Alts:</strong> <strong>Speed Queen TC5/TR7</strong> (~$2,600&ndash;$2,800, 20-yr top-load, WI) or <strong>Maytag Commercial <code>MVWP586GW</code></strong> (~$1,950, OH).</li>
+          </ul>
+          <div class="note-box">Checkout Checklist: Toggle <strong>Haul Away</strong> ON for both units, confirm <strong>3-prong vs. 4-prong</strong> 240V dryer outlet, check old water shut-off valves, and bundle with your cooktop/dishwasher in the same Costco cart for extra multi-appliance savings.</div>
+        </div>
+      </div>
+
+      <!-- 3. Dry Vacuum -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">#3 &bull; Dry Vacuum Cleaner</span>
+          <span class="badge badge-green">Best BF Drop</span>
+        </div>
+        <div class="img-strip">
+          <div class="img-box">
+            <img src="./images/3_shark_vacuum.jpg" alt="Shark PowerDetect Cordless Vacuum" />
+            <div class="img-caption">Shark PowerDetect Clean &amp; Empty</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Shark PowerDetect Clean &amp; Empty Cordless</h3>
+          <div class="price-row">
+            <span class="bf-price">$199 – $249</span>
+            <span class="msrp">$499</span>
+          </div>
+          <ul>
+            <li>Auto-emptying charging dock, smart dirt/edge sensors, anti-hair-wrap brushroll.</li>
+            <li><strong>15+ Year Longevity Alt:</strong> <strong>Miele Complete C3</strong> (~$700 bagged canister, zero dust-bin washing, best HEPA filtration).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. Wet/Dry Mop-Vac -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">#4 &bull; Mopper-cum-Vacuum (Hard Floors Only)</span>
+          <span class="badge badge-amber">High Maintenance Warning</span>
+        </div>
+        <div class="img-strip">
+          <div class="img-box">
+            <img src="./images/4_tineco_s6.jpg" alt="Tineco Floor ONE Stretch S6" />
+            <div class="img-caption">Tineco S6 ($235) — Hard Floors Only</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Skip Tineco &rarr; Bona/O-Cedar ($30) or Roborock F25</h3>
+          <div class="price-row">
+            <span class="bf-price">$30 (Mop) / $349–$449 (F25)</span>
+            <span class="msrp">$379 – $599</span>
+          </div>
+          <ul>
+            <li><strong>Important:</strong> Cannot be used on carpet—hard floors only.</li>
+            <li><strong>Better Low-Maintenance Wet/Dry Picks:</strong> <strong>Roborock F25 / F25 ACE</strong> (~$349–$449, hot-water wash + fast hot-air drying) or <strong>Dyson WashG1</strong> (~$499, no suction tubes/filters to clog or smell).</li>
+            <li><strong>Lowest Maintenance Overall:</strong> Let your Robot (#5) mop daily + keep a $30 Bona/O-Cedar mop for spills.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. Cleaning Robot -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">#5 &bull; Cleaning Robot</span>
+          <span class="badge badge-blue">Reliability Swap</span>
+        </div>
+        <div class="img-strip">
+          <div class="img-box">
+            <img src="./images/5b_roborock_10r.jpg" alt="Roborock Saros 10R" />
+            <div class="img-caption">Roborock Saros 10R (Recommended)</div>
+          </div>
+          <div class="img-box">
+            <img src="./images/5_roborock_z70.jpg" alt="Roborock Saros Z70" />
+            <div class="img-caption">Saros Z70 (1st-Gen Arm)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Roborock Saros 10R (Swap over Saros Z70)</h3>
+          <div class="price-row">
+            <span class="bf-price">$1,019 – $1,049</span>
+            <span class="msrp">$1,599</span>
+          </div>
+          <ul>
+            <li><strong>Why 10R beats Z70:</strong> Ultra-slim 3.14" body slides under sofas, 22,000 Pa suction, auto-lifts mop pads on carpet, larger dustbin, and no fragile 1st-gen robotic arm to break.</li>
+            <li>Only pick <strong>Saros Z70</strong> (~$950–$1,199) if you specifically want the experimental arm to pick up socks/cables (&lt;300g).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6. Keyboard & Mouse -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">#6 &bull; Multi-PC Keyboard &amp; Mouse</span>
+          <span class="badge badge-green">All-Time Low Mouse</span>
+        </div>
+        <div class="img-strip">
+          <div class="img-box">
+            <img src="./images/6_logitech_mx_combo.jpg" alt="Logitech MX Keys S and MX Master 3S" />
+            <div class="img-caption">MX Keys S + MX Master 3S</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Logitech MX Keys S + MX Master 3S</h3>
+          <div class="price-row">
+            <span class="bf-price">~$165 Combo</span>
+            <span class="msrp">$210</span>
+          </div>
+          <ul>
+            <li>Instant 1-button <strong>Easy-Switch</strong> across 3 computers (Mac/Windows/Linux) + Logi Flow cursor/clipboard sharing.</li>
+            <li><strong>Where to Buy:</strong> Order online on <strong>Amazon</strong>, <strong>Best Buy (Store Pickup)</strong>, or <strong>Costco.com</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 7. Kitchen Organizers -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">#7 &bull; Kitchen Organizers</span>
+          <span class="badge badge-green">Zero Maintenance</span>
+        </div>
+        <div class="img-strip">
+          <div class="img-box">
+            <img src="./images/7_kitchen_organizers.jpg" alt="Pull-Out Kitchen Cabinet Organizers" />
+            <div class="img-caption">Pull-Out Cabinet &amp; Pantry Kit</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>4-Part Cabinet, Under-Sink, Pantry &amp; Lid Kit</h3>
+          <div class="price-row">
+            <span class="bf-price">~$140 – $150</span>
+            <span class="msrp">$220</span>
+          </div>
+          <ul>
+            <li><strong>Screw-in metal pull-out drawers</strong> (Rev-A-Shelf) for heavy pots/pans; no-drill adhesive for light items.</li>
+            <li>2-tier under-sink L-rack around plumbing, airtight pantry containers (Vtopmart/OXO), and YouCopia vertical pot/lid rack.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 8. TV Streaming -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">#8 &bull; Revive 15-Yr-Old Samsung TV</span>
+          <span class="badge badge-green">40% Off Roku</span>
+        </div>
+        <div class="img-strip">
+          <div class="img-box">
+            <img src="./images/8_roku_ultra.jpg" alt="Roku Ultra 4K" />
+            <div class="img-caption">Roku Ultra ($89.99)</div>
+          </div>
+          <div class="img-box">
+            <img src="./images/8c_apple_tv_4k.jpg" alt="Apple TV 4K" />
+            <div class="img-caption">Apple TV 4K ($129 3rd-Gen)</div>
+          </div>
+          <div class="img-box">
+            <img src="./images/8b_beelink_s12.jpg" alt="Beelink Mini S12 Pro" />
+            <div class="img-caption">Beelink Mini PC ($329)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Roku Ultra 4K / 3rd-Gen Apple TV 4K</h3>
+          <div class="price-row">
+            <span class="bf-price">$89.99 – $129</span>
+            <span class="msrp">$149.99</span>
+          </div>
+          <ul>
+            <li><strong>Best Value:</strong> <strong>Roku Ultra 4K</strong> ($89.99 BF) — dedicated voice remote, zero glitches for YouTube/Netflix/Prime.</li>
+            <li><strong>Best Zero-Ad UI:</strong> <strong>3rd-Gen Apple TV 4K</strong> (~$129–$149 at Costco/Best Buy; skip the $299 2026 4th-gen unless needed).</li>
+            <li><strong>True HDMI Desktop Alt:</strong> <strong>Beelink Mini S12 Pro</strong> (~$329) + Logitech K400 Plus touchpad keyboard ($22).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 9. Dishwasher -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">#9 &bull; Dishwasher (No Pre-Rinse Crusher)</span>
+          <span class="badge badge-green">Built-In Grinder</span>
+        </div>
+        <div class="img-strip">
+          <div class="img-box">
+            <img src="./images/9a_maytag_dishwasher.jpg" alt="Maytag MDB4949SKZ Dishwasher" />
+            <div class="img-caption">Maytag MDB4949SKZ ($598)</div>
+          </div>
+          <div class="img-box">
+            <img src="./images/9b_ge_profile_dishwasher.jpg" alt="GE Profile PDT715SYNFS Dishwasher" />
+            <div class="img-caption">GE Profile PDT715 ($799)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Maytag MDB4949SKZ / GE Profile PDT715SYNFS</h3>
+          <div class="price-row">
+            <span class="bf-price">$598 – $849</span>
+            <span class="msrp">$888 – $1,199</span>
+          </div>
+          <ul>
+            <li><strong>Maytag <code>MDB4949SKZ</code> ($598 BF):</strong> 4-blade stainless steel food chopper, zero filter rinsing, PowerBlast™ heavy cycle, 10-yr parts warranty.</li>
+            <li><strong>GE Profile <code>PDT715SYNFS</code> (~$749–$849):</strong> 3,600 RPM Piranha™ hard food disposer, quieter (45 dBA), Dry Boost fan, bundles with GE cooktop for extra rebates!</li>
+            <li><strong>Note:</strong> Bosch 800 ($1,349) has #1 reliability but <em>no</em> food grinder (requires rinsing manual mesh filter).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 10. Living Room Sofa -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">#10 &bull; Living Room Sofa</span>
+          <span class="badge badge-green">Save $400–$700+</span>
+        </div>
+        <div class="img-strip">
+          <div class="img-box">
+            <img src="./images/10a_costco_thomasville_sofa.jpg" alt="Costco Thomasville Tisdale Sofa" />
+            <div class="img-caption">Costco Thomasville ($1,499)</div>
+          </div>
+          <div class="img-box">
+            <img src="./images/10b_lovesac_sactional.jpg" alt="Lovesac Sactional" />
+            <div class="img-caption">Lovesac (30–50% off)</div>
+          </div>
+          <div class="img-box">
+            <img src="./images/10c_ikea_kivik.jpg" alt="IKEA KIVIK Sofa" />
+            <div class="img-caption">IKEA KIVIK ($799–$899)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Costco Thomasville / Lovesac / IKEA KIVIK</h3>
+          <div class="price-row">
+            <span class="bf-price">$799 – $2,500</span>
+            <span class="msrp">$999 – $4,000+</span>
+          </div>
+          <ul>
+            <li><strong>Best Value:</strong> <strong>Costco Thomasville Tisdale / Henredon</strong> (~$999–$1,699) — kiln-dried hardwood, pocket coils, free white-glove delivery &amp; Costco return policy.</li>
+            <li><strong>Best BIFL &amp; Washable:</strong> <strong>Lovesac Sactional</strong> (lifetime frame warranty, 100% machine-washable covers, 30–50% off BF).</li>
+            <li><strong>Best Under $1,000:</strong> <strong>IKEA KIVIK</strong> (~$799–$899, washable slipcovers + 10-yr warranty).</li>
+          </ul>
+          <div class="note-box warn">Avoid down-filled "cloud" couches (sag/fluffing) and bonded leather (peels). Check 3.5"+ leg clearance for robot vacuum!</div>
+        </div>
+      </div>
+
+      <!-- 11. Ceiling Projector -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">#11 &bull; Bedroom Ceiling Projector</span>
+          <span class="badge badge-green">Up to $300 Off</span>
+        </div>
+        <div class="img-strip">
+          <div class="img-box">
+            <img src="./images/11a_xgimi_mogo4.jpg" alt="XGIMI MoGo 4 Laser Projector" />
+            <div class="img-caption">XGIMI MoGo 4 ($359 / $499 Laser)</div>
+          </div>
+          <div class="img-box">
+            <img src="./images/11b_benq_gv50.jpg" alt="BenQ GV50 Projector" />
+            <div class="img-caption">BenQ GV50 (~$599)</div>
+          </div>
+          <div class="img-box">
+            <img src="./images/11c_anker_capsule3.jpg" alt="Anker Nebula Capsule 3" />
+            <div class="img-caption">Nebula Capsule 3 ($359)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>XGIMI MoGo 4 / MoGo 4 Laser / BenQ GV50</h3>
+          <div class="price-row">
+            <span class="bf-price">$359 – $599</span>
+            <span class="msrp">$499 – $799</span>
+          </div>
+          <ul>
+            <li><strong>Best Value &amp; Deal:</strong> <strong>XGIMI MoGo 4</strong> ($359) or <strong>MoGo 4 Laser</strong> ($499, $300 off) — 360&deg; rotating gimbal stand, native Google TV (Netflix/YouTube/Prime), Harman Kardon speakers.</li>
+            <li><strong>Best Purpose-Built Bedside Audio:</strong> <strong>BenQ GV50</strong> (~$599–$649) — magnetic rotating wheel stand, Ceiling Cinema Mode, Sleep Timer, 2.1 woofer audio.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    Copyright &copy; 2026 AMS CONSULTING SERVICES LLC, WA. All rights reserved. MomentumPlus is a proprietary trading platform and intellectual property of AMS CONSULTING SERVICES LLC, WA.<br />
+    Saved to <code>~/Documents/Shopping/thanksgiving_2026_shopping_list.html</code> &bull; Checkboxes automatically save in your browser.
+  </footer>
+
+  <script>
+    const rows = document.querySelectorAll('#checklist-body tr[data-id]');
+    rows.forEach(row => {
+      const id = row.dataset.id;
+      const cb = row.querySelector('input[type="checkbox"]');
+      if (localStorage.getItem(id) === 'true') {
+        cb.checked = true;
+        row.classList.add('checked');
+      }
+      cb.addEventListener('change', () => {
+        localStorage.setItem(id, cb.checked);
+        row.classList.toggle('checked', cb.checked);
+      });
+    });
+  </script>
+</body>
+</html>
