@@ -285,20 +285,20 @@
           <td><strong>$1,698</strong></td>
           <td>$600</td>
         </tr>
-        <tr data-id="item-3">
-          <td><input type="checkbox" /></td>
+        <tr data-id="item-3" class="checked">
+          <td><input type="checkbox" checked /></td>
           <td>3</td>
-          <td><strong>Dry Vacuum Cleaner</strong></td>
+          <td><strong>Dry Vacuum Cleaner</strong> <span class="badge badge-green">Purchased</span></td>
           <td>Shark PowerDetect Clean &amp; Empty (or Miele Complete C3 ~$700 for 15-yr bagged)</td>
           <td>Best Buy / Amazon</td>
           <td>$499</td>
           <td><strong>$200</strong></td>
           <td>$299</td>
         </tr>
-        <tr data-id="item-4">
-          <td><input type="checkbox" /></td>
+        <tr data-id="item-4" class="checked">
+          <td><input type="checkbox" checked /></td>
           <td>4</td>
-          <td><strong>Wet/Dry Mop-Vac</strong></td>
+          <td><strong>Wet/Dry Mop-Vac</strong> <span class="badge badge-green">Purchased</span></td>
           <td>Skip Tineco &rarr; Bona / O-Cedar Mop (or Roborock F25 ~$399 / Dyson WashG1 ~$499)</td>
           <td>Amazon / Target / Best Buy</td>
           <td>$379</td>
@@ -365,15 +365,15 @@
           <td><strong>$1,499</strong></td>
           <td>$500</td>
         </tr>
-        <tr data-id="item-11">
-          <td><input type="checkbox" /></td>
+        <tr data-id="item-11" class="checked">
+          <td><input type="checkbox" checked /></td>
           <td>11</td>
-          <td><strong>Bedroom Ceiling Projector</strong></td>
-          <td>XGIMI MoGo 4 ($359) / MoGo 4 Laser ($499) — or BenQ GV50 (~$599)</td>
-          <td>Amazon / Best Buy / XGIMI</td>
-          <td>$499</td>
-          <td><strong>$359</strong></td>
-          <td>$140</td>
+          <td><strong>Bedroom Ceiling Projector</strong> <span class="badge badge-green">Purchased</span></td>
+          <td>XGIMI MoGo 4 Laser ($499 — Amazon / XGIMI Official Store)</td>
+          <td>Amazon (XGIMI Official)</td>
+          <td>$799</td>
+          <td><strong>$499</strong></td>
+          <td>$300</td>
         </tr>
         <tr class="total-row">
           <td></td>
@@ -722,10 +722,13 @@
     rows.forEach(row => {
       const id = row.dataset.id;
       const cb = row.querySelector('input[type="checkbox"]');
-      if (localStorage.getItem(id) === 'true') {
+      const saved = localStorage.getItem(id);
+      if (saved === 'true') {
         cb.checked = true;
-        row.classList.add('checked');
+      } else if (saved === 'false') {
+        cb.checked = false;
       }
+      row.classList.toggle('checked', cb.checked);
       cb.addEventListener('change', () => {
         localStorage.setItem(id, cb.checked);
         row.classList.toggle('checked', cb.checked);
